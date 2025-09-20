@@ -73,7 +73,7 @@ class FashionHubAPITester:
             "POST",
             "auth/login",
             200,
-            data={"email": "admin", "password": "123"}
+            data={"email": "admin@fashionhub.com", "password": "123"}
         )
         if success and 'access_token' in response:
             self.admin_token = response['access_token']
