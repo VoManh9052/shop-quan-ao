@@ -203,7 +203,7 @@ async def get_admin_user(current_user: User = Depends(get_current_user)):
 
 # Initialize admin user
 async def init_admin():
-    admin_email = "admin"
+    admin_email = "admin@fashionhub.com"
     admin_password = "123"
     
     existing_admin = await db.users.find_one({"email": admin_email})
