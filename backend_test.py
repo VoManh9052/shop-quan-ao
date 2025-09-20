@@ -110,7 +110,7 @@ class FashionHubAPITester:
             "POST",
             "auth/login",
             200,
-            data={"email": "admin", "password": "123"}  # Using admin for simplicity
+            data={"email": "admin@fashionhub.com", "password": "123"}  # Using admin for simplicity
         )
         return success
 
