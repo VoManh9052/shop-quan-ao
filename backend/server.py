@@ -243,7 +243,10 @@ async def register(user: UserCreate):
     user_dict["password"] = get_password_hash(user.password)
     new_user = User(**{k: v for k, v in user_dict.items() if k != "password"})
     
-    await db.users.insert_one(user_dict)
+    # Insert the new_user dict (which has the correct id) plus password
+    insert_dict = new_user.dict()
+    insert_dict["password"] = user_dict["password"]
+    await db.users.insert_one(insert_dict)
     
     # Create access token
     access_token_expires = timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
