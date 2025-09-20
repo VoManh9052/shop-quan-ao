@@ -177,28 +177,19 @@ def create_access_token(data: dict, expires_delta: Optional[timedelta] = None):
     return encoded_jwt
 
 async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)):
-    print(f"DEBUG: Credentials received: {credentials is not None}")
     if not credentials:
-        print("DEBUG: No credentials provided")
         return None
     
     try:
-        print(f"DEBUG: Decoding token: {credentials.credentials[:20]}...")
         payload = jwt.decode(credentials.credentials, SECRET_KEY, algorithms=[ALGORITHM])
         user_id: str = payload.get("sub")
-        print(f"DEBUG: User ID from token: {user_id}")
         if user_id is None:
-            print("DEBUG: No user ID in token")
             return None
-    except jwt.PyJWTError as e:
-        print(f"DEBUG: JWT decode error: {e}")
+    except jwt.PyJWTError:
         return None
     
-    print(f"DEBUG: Looking up user in database: {user_id}")
     user = await db.users.find_one({"id": user_id})
-    print(f"DEBUG: User found in DB: {user is not None}")
     if user is None:
-        print("DEBUG: User not found in database")
         return None
     return User(**user)
 
