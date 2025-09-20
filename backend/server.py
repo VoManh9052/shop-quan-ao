@@ -216,7 +216,7 @@ async def init_admin():
         admin_dict = admin_user.dict()
         admin_dict["password"] = get_password_hash(admin_password)
         await db.users.insert_one(admin_dict)
-        print("Admin user created: admin / 123")
+        print("Admin user created: admin@fashionhub.com / 123")
 
 # Authentication Routes
 @api_router.post("/auth/register", response_model=Token)
