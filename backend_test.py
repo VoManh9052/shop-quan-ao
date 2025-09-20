@@ -105,6 +105,7 @@ class FashionHubAPITester:
 
     def test_customer_login(self):
         """Test customer login with existing account"""
+        # Don't override customer_token, just test login functionality
         success, response = self.run_test(
             "Customer Login",
             "POST",
