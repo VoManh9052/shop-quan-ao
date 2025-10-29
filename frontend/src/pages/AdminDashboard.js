@@ -137,9 +137,9 @@ const AdminDashboard = () => {
             <Route path="/" element={<DashboardHome />} />
             <Route path="/customers" element={<CustomersManagement />} />
             <Route path="/products" element={<ProductsManagement />} />
-            <Route path="/orders" element={<OrdersManagement />} />
+            <Route path="/orders" element={<AdminOrdersManagement />} />
             <Route path="/payments" element={<PaymentsManagement />} />
-            <Route path="/promotions" element={<PromotionsManagement />} />
+            <Route path="/promotions" element={<AdminPromotionsManagement />} />
             <Route path="/statistics" element={<StatisticsPage />} />
             <Route path="/settings" element={<SettingsPage />} />
           </Routes>
