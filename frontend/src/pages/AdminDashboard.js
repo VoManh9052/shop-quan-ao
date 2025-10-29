@@ -863,18 +863,134 @@ const ProductModal = ({ product, onClose, onSave }) => {
   );
 };
 
-// Orders Management Component (Simplified for space)
-const OrdersManagement = () => {
+// Statistics Component
+const StatisticsPage = () => {
+  const [stats, setStats] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchDetailedStats = async () => {
+      try {
+        const response = await axios.get('/admin/stats');
+        setStats(response.data);
+      } catch (error) {
+        console.error('Error fetching detailed stats:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchDetailedStats();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="space-y-6">
+        <div>
+          <h1 className="text-3xl font-bold text-gray-900">Thống kê</h1>
+          <p className="text-gray-600">Báo cáo và phân tích dữ liệu</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[...Array(6)].map((_, i) => (
+            <div key={i} className="admin-card animate-pulse">
+              <div className="h-6 bg-gray-300 rounded mb-4"></div>
+              <div className="h-8 bg-gray-300 rounded"></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold text-gray-900">Quản lý đơn hàng</h1>
-        <p className="text-gray-600">Theo dõi và xử lý đơn hàng</p>
+        <h1 className="text-3xl font-bold text-gray-900">Thống kê</h1>
+        <p className="text-gray-600">Báo cáo và phân tích dữ liệu kinh doanh</p>
       </div>
-      <div className="admin-card">
-        <p className="text-center text-gray-500 py-12">
-          Tính năng đang được phát triển...
-        </p>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="admin-card">
+          <div className="flex items-center">
+            <div className="p-3 rounded-lg bg-blue-100">
+              <Package className="w-8 h-8 text-blue-600" />
+            </div>
+            <div className="ml-4">
+              <p className="text-sm font-medium text-gray-600">Tổng sản phẩm</p>
+              <p className="text-2xl font-bold text-gray-900">{stats?.total_products || 0}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="admin-card">
+          <div className="flex items-center">
+            <div className="p-3 rounded-lg bg-green-100">
+              <ShoppingCart className="w-8 h-8 text-green-600" />
+            </div>
+            <div className="ml-4">
+              <p className="text-sm font-medium text-gray-600">Tổng đơn hàng</p>
+              <p className="text-2xl font-bold text-gray-900">{stats?.total_orders || 0}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="admin-card">
+          <div className="flex items-center">
+            <div className="p-3 rounded-lg bg-purple-100">
+              <Users className="w-8 h-8 text-purple-600" />
+            </div>
+            <div className="ml-4">
+              <p className="text-sm font-medium text-gray-600">Khách hàng</p>
+              <p className="text-2xl font-bold text-gray-900">{stats?.total_customers || 0}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="admin-card">
+          <div className="flex items-center">
+            <div className="p-3 rounded-lg bg-yellow-100">
+              <CreditCard className="w-8 h-8 text-yellow-600" />
+            </div>
+            <div className="ml-4">
+              <p className="text-sm font-medium text-gray-600">Doanh thu</p>
+              <p className="text-xl font-bold text-gray-900">{(stats?.total_revenue || 0).toLocaleString('vi-VN')}đ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="admin-card">
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">Báo cáo doanh thu</h3>
+          <div className="space-y-4">
+            <div className="flex justify-between items-center">
+              <span className="text-gray-600">Doanh thu hôm nay</span>
+              <span className="font-semibold">0đ</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-gray-600">Doanh thu tuần này</span>
+              <span className="font-semibold">0đ</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-gray-600">Doanh thu tháng này</span>
+              <span className="font-semibold">{(stats?.total_revenue || 0).toLocaleString('vi-VN')}đ</span>
+            </div>
+            <div className="flex justify-between items-center">
+              <span className="text-gray-600">Doanh thu năm nay</span>
+              <span className="font-semibold">{(stats?.total_revenue || 0).toLocaleString('vi-VN')}đ</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="admin-card">
+          <h3 className="text-lg font-semibold text-gray-900 mb-4">Sản phẩm bán chạy</h3>
+          <div className="space-y-3">
+            <div className="text-center text-gray-500 py-8">
+              <Package className="w-12 h-12 text-gray-400 mx-auto mb-3" />
+              <p>Dữ liệu sẽ được cập nhật sau khi có đơn hàng</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
