@@ -997,48 +997,96 @@ const StatisticsPage = () => {
 };
 
 const PaymentsManagement = () => {
+  const [payments, setPayments] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Mock payment data - in real app, this would come from API
+    const mockPayments = [
+      {
+        id: '1',
+        order_id: 'ORD001',
+        amount: 450000,
+        method: 'vnpay',
+        status: 'completed',
+        created_at: new Date().toISOString()
+      },
+      {
+        id: '2', 
+        order_id: 'ORD002',
+        amount: 680000,
+        method: 'momo',
+        status: 'pending',
+        created_at: new Date().toISOString()
+      }
+    ];
+    
+    setTimeout(() => {
+      setPayments(mockPayments);
+      setLoading(false);
+    }, 1000);
+  }, []);
+
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-3xl font-bold text-gray-900">Quản lý thanh toán</h1>
         <p className="text-gray-600">Theo dõi các giao dịch thanh toán</p>
       </div>
+      
       <div className="admin-card">
-        <p className="text-center text-gray-500 py-12">
-          Tính năng đang được phát triển...
-        </p>
-      </div>
-    </div>
-  );
-};
-
-const PromotionsManagement = () => {
-  return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold text-gray-900">Quản lý khuyến mãi</h1>
-        <p className="text-gray-600">Tạo và quản lý mã giảm giá</p>
-      </div>
-      <div className="admin-card">
-        <p className="text-center text-gray-500 py-12">
-          Tính năng đang được phát triển...
-        </p>
-      </div>
-    </div>
-  );
-};
-
-const StatisticsPage = () => {
-  return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-bold text-gray-900">Thống kê</h1>
-        <p className="text-gray-600">Báo cáo và phân tích dữ liệu</p>
-      </div>
-      <div className="admin-card">
-        <p className="text-center text-gray-500 py-12">
-          Tính năng đang được phát triển...
-        </p>
+        {loading ? (
+          <div className="animate-pulse space-y-4">
+            {[...Array(5)].map((_, i) => (
+              <div key={i} className="h-16 bg-gray-200 rounded"></div>
+            ))}
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-gray-200">
+              <thead className="bg-gray-50">
+                <tr>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Mã giao dịch</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Đơn hàng</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Số tiền</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Phương thức</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Trạng thái</th>
+                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ngày</th>
+                </tr>
+              </thead>
+              <tbody className="bg-white divide-y divide-gray-200">
+                {payments.map((payment) => (
+                  <tr key={payment.id} className="hover:bg-gray-50">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                      #{payment.id}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      {payment.order_id}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      {payment.amount.toLocaleString('vi-VN')}đ
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      {payment.method.toUpperCase()}
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
+                        payment.status === 'completed' 
+                          ? 'bg-green-100 text-green-800' 
+                          : 'bg-yellow-100 text-yellow-800'
+                      }`}>
+                        {payment.status === 'completed' ? 'Hoàn thành' : 'Đang xử lý'}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                      {new Date(payment.created_at).toLocaleDateString('vi-VN')}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
     </div>
   );
