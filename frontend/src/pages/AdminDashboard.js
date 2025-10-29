@@ -25,6 +25,8 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { toast } from 'sonner';
 import axios from 'axios';
+import AdminOrdersManagement from './AdminOrdersManagement';
+import AdminPromotionsManagement from './AdminPromotionsManagement';
 
 const AdminDashboard = () => {
   const { user, logout } = useAuth();
